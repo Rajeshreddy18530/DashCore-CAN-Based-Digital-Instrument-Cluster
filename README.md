@@ -1,4 +1,10 @@
-![Uploading image.png…]()
+<div align="center">
+  <img src="./welcomemessage.png"
+       alt="DashCore Welcome Banner"
+       width="100%">
+</div>
+
+<br>
 
 ## 📌 Project Overview
 
