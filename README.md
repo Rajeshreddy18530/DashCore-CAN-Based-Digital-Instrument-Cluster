@@ -1,41 +1,68 @@
-# 🚗 Welcome to DashCore!
+<div align="center">
 
-### The Intelligence Behind Every Signal
+# 🚗 WELCOME TO DASHCORE
+
+### ⚡ THE FUTURE OF EMBEDDED VEHICLE MONITORING ⚡
+
+**CAN-Based Digital Instrument Cluster**
+
+*Three Nodes • One Network • Intelligent Monitoring*
+
+</div>
 
 ```mermaid
 mindmap
   root((🚗 DASHCORE))
-    ⚡ WELCOME
-      CAN-Based Digital
-      Instrument Cluster
-      Sense it
-      Communicate it
-      Display it
-    🌡️ MONITORING
-      Engine Temperature
-      Fuel Level
-      Real-Time Data
-    🔗 COMMUNICATION
-      Three ARM7 Nodes
-      CAN Protocol
-      125 kbps
-    🖥️ DASHBOARD
+    🌟 OUR VISION
+      Smart Vehicle Monitoring
+      Embedded Intelligence
+      Real-Time Information
+    🌡️ SENSOR TECHNOLOGY
+      Temperature Monitoring
+        LM35 Sensor
+        ADC Conversion
+        Overheat Detection
+      Fuel Monitoring
+        Fuel Sensor
+        Level Calculation
+        Low Fuel Detection
+    🔗 CONNECTED TECHNOLOGY
+      ARM7 LPC2129
+      Three Independent Nodes
+      CAN Communication
+        Standard 11-bit ID
+        125 kbps
+    🖥️ DIGITAL EXPERIENCE
+      Node 3 Dashboard
       128 × 64 GLCD
-      Live Information
       8 LED Indicators
-    🛡️ INTELLIGENCE
-      Heartbeat Monitoring
+      Live Status Display
+    🛡️ SMART PROTECTION
+      Heartbeat Supervision
       Sensor Fault Detection
       Node Offline Detection
+      Warning Alerts
+    ⚙️ ENGINEERING
+      Embedded C
+      Keil µVision4
+      Hardware Interfacing
+      Modular Architecture
 ```
 
 <div align="center">
 
-**⚡ THREE NODES. ONE CONNECTED SYSTEM. SMARTER MONITORING. ⚡**
+### 🔥 SENSE IT. CONNECT IT. MONITOR IT.
 
-Welcome to the world of embedded intelligence, where every sensor communicates and every signal matters!
+| 🌡️ SMART SENSING | 🔗 SEAMLESS COMMUNICATION | 🖥️ LIVE DISPLAY | 🛡️ FAULT DETECTION |
+|:---:|:---:|:---:|:---:|
+
+**Where every sensor tells a story, every node has a purpose, and every signal matters.**
+
+### Welcome to the DashCore Experience! 🚀
 
 </div>
+
+---
 ## 📌 Project Overview
 
 **DashCore – CAN-Based Digital Instrument Cluster** is a multi-node embedded system developed using ARM7 microcontrollers.
