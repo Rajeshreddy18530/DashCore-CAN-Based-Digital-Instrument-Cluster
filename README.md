@@ -874,3 +874,119 @@ The following videos demonstrate the hardware display and dashboard output.
 - [Dashboard Output Display](videos/outputdisplay.mp4)
 
 ---
+## 📁 Project Folder Structure
+
+The project is organized into separate folders to make the source code, hardware components, test results and demonstration videos easy to access.
+
+```text
+DashCore/
+│
+├── Node1/
+│   └── Temperature Monitoring Node
+│
+├── Node2/
+│   └── Fuel Monitoring Node
+│
+├── Node3/
+│   └── Dashboard and Monitoring Node
+│
+├── components/
+│   ├── fuelguage.jpeg
+│   ├── glcd.jpeg
+│   ├── kit.jpeg
+│   └── lm35.jpeg
+│
+├── test cases images/
+│   ├── glcd_canboard.jpeg
+│   ├── high temperature and low fuel.jpeg
+│   ├── lowfuel.jpeg
+│   ├── node offline.jpeg
+│   ├── normal.jpeg
+│   └── sensor fault.jpeg
+│
+└── videos/
+    ├── kit display.mp4
+    └── outputdisplay.mp4
+```
+
+### Folder Description
+
+| Folder | Description |
+|---|---|
+| `Node1` | Contains the temperature monitoring node source code. |
+| `Node2` | Contains the fuel monitoring node source code. |
+| `Node3` | Contains the dashboard and CAN monitoring node source code. |
+| `components` | Contains hardware component photographs. |
+| `test cases images` | Contains screenshots of different system test conditions. |
+| `videos` | Contains project demonstration videos. |
+
+---
+## 🚀 Future Enhancements
+
+The DashCore project can be extended with additional features to improve monitoring, communication and dashboard functionality.
+
+Possible future improvements include:
+
+1. **Additional Sensor Integration:** Add sensors to monitor parameters such as battery voltage, engine speed and oil pressure.
+
+2. **Wireless Monitoring:** Integrate Wi-Fi or Bluetooth for remote vehicle parameter monitoring.
+
+3. **Advanced Dashboard:** Improve the GLCD interface with graphical indicators, animations and additional vehicle information.
+
+4. **Data Logging:** Store sensor readings and warning events for later analysis.
+
+5. **Enhanced Fault Detection:** Improve sensor diagnostics and CAN communication error handling.
+
+6. **Scalability:** Add more CAN nodes to monitor additional vehicle parameters.
+
+7. **Improved User Interface:** Add configurable warning thresholds and clearer visual alerts.
+
+These enhancements can make DashCore a more feature-rich embedded vehicle monitoring prototype.
+
+---
+## 🎯 Conclusion
+
+DashCore demonstrates the implementation of a multi-node embedded monitoring system using LPC2129 ARM7 microcontrollers and CAN communication.
+
+The project successfully integrates temperature monitoring, fuel-level monitoring, heartbeat supervision, fault detection and real-time dashboard updates.
+
+By using separate nodes for sensing and monitoring, the system demonstrates modular embedded system design and reliable communication between multiple microcontrollers.
+
+This project provided practical experience in:
+
+- Embedded C programming.
+- ARM7 microcontroller programming.
+- ADC and sensor interfacing.
+- CAN protocol implementation.
+- GLCD interfacing and display management.
+- Real-time monitoring and fault detection.
+- Hardware debugging and testing.
+
+**DashCore showcases how multiple embedded nodes can work together to build a real-time vehicle parameter monitoring prototype.**
+
+---
+## 👨‍💻 Author
+
+**Project Name:** DashCore – CAN-Based Digital Instrument Cluster
+
+**Developed by:** Rajesh Reddy
+
+**Domain:** Embedded Systems
+
+**Technologies Used:** Embedded C, ARM7 LPC2129, CAN Protocol, ADC and GLCD.
+
+### Acknowledgements
+
+I would like to thank my mentors and faculty members for their guidance and support throughout the development of this project.
+
+I also thank everyone who contributed valuable suggestions and technical support during the implementation and testing of DashCore.
+
+---
+
+<div align="center">
+
+### ⭐ Thank You for Visiting DashCore!
+
+If you find this project useful, consider giving this repository a star.
+
+</div>
