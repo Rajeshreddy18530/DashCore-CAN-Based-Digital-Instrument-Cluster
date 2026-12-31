@@ -1,57 +1,48 @@
 
-<div align="center">
-
-# 🚗 WELCOME TO DASHCORE
-
-### The Intelligence Behind Every Signal!
-
-**CAN-Based Digital Instrument Cluster**
-
-*Sense it. Communicate it. Display it.*
-
----
-
-### ⚡ From Sensors to Smart Monitoring ⚡
-
-</div>
+## 🚗 Welcome to DashCore!
 
 ```mermaid
-flowchart TD
-    A["🌡️ TEMPERATURE SENSOR<br/>LM35"] --> B["🧠 NODE 1<br/>Temperature Monitoring"]
-    C["⛽ FUEL SENSOR"] --> D["🧠 NODE 2<br/>Fuel Monitoring"]
+block-beta
+    columns 1
+    block:TITLE
+        columns 1
+        A["🚗 WELCOME TO DASHCORE"]
+        B["CAN-Based Digital Instrument Cluster"]
+        C["The Intelligence Behind Every Signal!"]
+    end
 
-    B --> E(("🔗 CAN BUS<br/>125 kbps"))
-    D --> E
+    space
 
-    E --> F["🧠 NODE 3<br/>Dashboard & Monitoring"]
+    block:FEATURES
+        columns 4
+        D["🌡️ Temperature Monitoring"]
+        E["⛽ Fuel Monitoring"]
+        F["🔗 CAN Communication"]
+        G["📟 Smart Dashboard"]
+    end
 
-    F --> G["📟 DIGITAL DASHBOARD<br/>128 × 64 GLCD"]
-    F --> H["🚨 WARNING INDICATORS<br/>8 LEDs"]
+    space
 
-    G --> I["Real-Time Vehicle Information"]
-    H --> J["Fault & Warning Alerts"]
+    block:MESSAGE
+        columns 1
+        H["⚡ REAL-TIME MONITORING | MULTI-NODE COMMUNICATION | SMART FAULT DETECTION"]
+        I["Sense it • Communicate it • Display it"]
+    end
 
-    style A fill:#e3f2fd,stroke:#1565c0,color:#000
-    style C fill:#fff3e0,stroke:#ef6c00,color:#000
-    style B fill:#e8eaf6,stroke:#3949ab,color:#000
-    style D fill:#e8eaf6,stroke:#3949ab,color:#000
-    style E fill:#fff9c4,stroke:#f9a825,color:#000
-    style F fill:#e0f2f1,stroke:#00897b,color:#000
-    style G fill:#e1f5fe,stroke:#0288d1,color:#000
-    style H fill:#ffebee,stroke:#c62828,color:#000
+    style A fill:#073763,color:#ffffff,stroke:#00bfff
+    style B fill:#102b46,color:#ffffff,stroke:#00bfff
+    style C fill:#102b46,color:#00ffff,stroke:#00bfff
+    style D fill:#153e60,color:#ffffff,stroke:#00bfff
+    style E fill:#153e60,color:#ffffff,stroke:#00bfff
+    style F fill:#153e60,color:#ffffff,stroke:#00bfff
+    style G fill:#153e60,color:#ffffff,stroke:#00bfff
+    style H fill:#102b46,color:#ffffff,stroke:#ff9900
+    style I fill:#073763,color:#00ffff,stroke:#ff9900
 ```
 
-<div align="center">
+DashCore brings together three ARM7 microcontroller nodes to monitor vehicle parameters, communicate through CAN and display real-time information with warning alerts.
 
-### 🚀 More Than Monitoring – A Connected Embedded Experience!
-
-DashCore brings multiple ARM7 microcontrollers together to monitor temperature and fuel levels, communicate through the CAN protocol, and deliver real-time dashboard information with intelligent warning alerts.
-
-**Explore how every node works together to make monitoring smarter!**
-
-</div>
-
-------
+**Welcome aboard! Explore the world of embedded intelligence.** 🚀------
 ## 📌 Project Overview
 
 **DashCore – CAN-Based Digital Instrument Cluster** is a multi-node embedded system developed using ARM7 microcontrollers.
