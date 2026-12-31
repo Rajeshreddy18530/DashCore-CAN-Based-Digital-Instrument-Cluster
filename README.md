@@ -825,3 +825,52 @@ flowchart TD
 </table>
 
 ---
+## 🧪 Project Execution and Testing
+
+DashCore was tested to verify sensor monitoring, CAN communication, dashboard operation, heartbeat supervision and fault detection.
+
+### System Execution Sequence
+
+1. Power ON all three microcontroller nodes.
+2. Initialize the CAN communication interfaces.
+3. Initialize the ADC, timer, GLCD and LED modules.
+4. Node 1 starts temperature monitoring.
+5. Node 2 starts fuel-level monitoring.
+6. Both nodes transmit sensor information and heartbeat messages through CAN.
+7. Node 3 receives and processes the CAN messages.
+8. Node 3 updates the GLCD and controls the LED alerts.
+9. The system continuously monitors communication and sensor conditions.
+
+### Test Cases
+
+| Test Case | Input / Condition | Expected Result |
+|---|---|---|
+| Normal Operation | Normal temperature and fuel level | Displays normal readings and status. |
+| High Temperature | Temperature exceeds warning threshold | Displays HIGH TEMP warning. |
+| Low Fuel | Fuel falls below warning threshold | Displays LOW FUEL warning. |
+| Multiple Warnings | High temperature and low fuel | Alternates between warning messages. |
+| Sensor Fault | Temperature or fuel sensor fault | Displays SENSOR FAULT. |
+| Node Offline | Heartbeat timeout | Displays NODE OFFLINE. |
+| CAN Communication Fault | CAN communication error | Displays COMM FAULT. |
+| Startup | Waiting for initial sensor and heartbeat information | Displays INITIALIZING or waiting status. |
+
+### Test Results – Dashboard Screenshots
+
+The following screenshots demonstrate the observed system output under different test conditions.
+
+| Test Condition | Output |
+|---|---|
+| Normal Operation | `test cases images/normal.jpeg` |
+| High Temperature and Low Fuel | `test cases images/high temperature and low fuel.jpeg` |
+| Low Fuel | `test cases images/lowfuel.jpeg` |
+| Sensor Fault | `test cases images/sensor fault.jpeg` |
+| Node Offline | `test cases images/node offline.jpeg` |
+
+### Project Demonstration
+
+The following videos demonstrate the hardware display and dashboard output.
+
+- [Hardware Kit Display](videos/kit%20display.mp4)
+- [Dashboard Output Display](videos/outputdisplay.mp4)
+
+---
