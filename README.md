@@ -120,29 +120,80 @@ DashCore uses the following hardware components to monitor vehicle parameters, c
 | Node 2 | LPC2129, fuel sensor and ADC |
 | Node 3 | LPC2129, CAN interface, GLCD and 8 LEDs |
 
-### Hardware Photographs
+## 📸 Hardware Components Gallery
 
-Add actual photographs of your project below.
+The following photographs show the hardware components used in the DashCore project.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="components/kit.jpeg" width="250" alt="Hardware Kit">
+      <br><b>Hardware Development Kit</b>
+    </td>
+    <td align="center">
+      <img src="components/lm35.jpeg" width="250" alt="LM35 Sensor">
+      <br><b>LM35 Temperature Sensor</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="components/fuelguage.jpeg" width="250" alt="Fuel Gauge">
+      <br><b>Fuel Level Sensor</b>
+    </td>
+    <td align="center">
+      <img src="components/glcd.jpeg" width="250" alt="GLCD">
+      <br><b>Graphical LCD Display</b>
+    </td>
+  </tr>
+</table>
+
+## 🖥️ Dashboard Output and Test Cases
+
+The following screenshots demonstrate the dashboard output under different operating and fault conditions.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="test%20cases%20images/normal.jpeg" width="300" alt="Normal condition">
+      <br><b>Normal Operation</b>
+    </td>
+    <td align="center">
+      <img src="test%20cases%20images/lowfuel.jpeg" width="300" alt="Low fuel">
+      <br><b>Low Fuel Warning</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="test%20cases%20images/high%20temperature%20and%20low%20fuel.jpeg" width="300" alt="High temperature and low fuel">
+      <br><b>High Temperature and Low Fuel</b>
+    </td>
+    <td align="center">
+      <img src="test%20cases%20images/sensor%20fault.jpeg" width="300" alt="Sensor fault">
+      <br><b>Sensor Fault</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="test%20cases%20images/node%20offline.jpeg" width="300" alt="Node offline">
+      <br><b>Node Offline Condition</b>
+    </td>
+  </tr>
+</table>
+
+### GLCD CAN Board
 
 <p align="center">
-  <img src="assets/images/complete_hardware.jpg" width="80%" alt="Complete DashCore Hardware Setup">
-  <br>
-  <b>Complete DashCore Hardware Setup</b>
+  <img src="test%20cases%20images/glcd_canboard.jpeg"
+       width="70%"
+       alt="GLCD CAN Board">
 </p>
+## 🎥 Project Demonstration Videos
 
-<p align="center">
-  <img src="assets/images/node1.jpg" width="45%" alt="Node 1">
-  <img src="assets/images/node2.jpg" width="45%" alt="Node 2">
-  <br>
-  <b>Node 1 – Temperature Monitoring | Node 2 – Fuel Monitoring</b>
-</p>
+Watch the following videos to understand the hardware setup and dashboard operation.
 
-<p align="center">
-  <img src="assets/images/node3.jpg" width="60%" alt="Node 3">
-  <br>
-  <b>Node 3 – Dashboard and Monitoring</b>
-</p>
+1. **Hardware Kit Display:** [Watch Video](videos/kit%20display.mp4)
 
+2. **Dashboard Output Display:** [Watch Video](videos/outputdisplay.mp4)
 ---
 ## 💻 Software Requirements and Development Tools
 
