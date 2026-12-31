@@ -95,3 +95,52 @@ graph LR
 - Communication and sensor fault detection.
 
 ---
+## 🔧 Hardware Components
+
+DashCore uses the following hardware components to monitor vehicle parameters, communicate between nodes and display real-time information.
+
+### Hardware Requirements
+
+| S.No | Component | Quantity | Purpose |
+|---|---|---:|---|
+| 1 | LPC2129 ARM7 Microcontroller | 3 | Controls Node 1, Node 2 and Node 3. |
+| 2 | LM35 Temperature Sensor | 1 | Measures temperature. |
+| 3 | Fuel Level Sensor | 1 | Measures fuel level. |
+| 4 | CAN Transceiver | As required | Provides the physical CAN bus interface. |
+| 5 | 128 × 64 GLCD | 1 | Displays temperature, fuel and system status. |
+| 6 | LEDs | 8 | Indicate system warnings and operating conditions. |
+| 7 | Power Supply | As required | Supplies power to the system. |
+| 8 | Connecting Wires | As required | Provides electrical connections between components. |
+
+### Hardware Overview
+
+| Node | Hardware Components |
+|---|---|
+| Node 1 | LPC2129, LM35 sensor and ADC |
+| Node 2 | LPC2129, fuel sensor and ADC |
+| Node 3 | LPC2129, CAN interface, GLCD and 8 LEDs |
+
+### Hardware Photographs
+
+Add actual photographs of your project below.
+
+<p align="center">
+  <img src="assets/images/complete_hardware.jpg" width="80%" alt="Complete DashCore Hardware Setup">
+  <br>
+  <b>Complete DashCore Hardware Setup</b>
+</p>
+
+<p align="center">
+  <img src="assets/images/node1.jpg" width="45%" alt="Node 1">
+  <img src="assets/images/node2.jpg" width="45%" alt="Node 2">
+  <br>
+  <b>Node 1 – Temperature Monitoring | Node 2 – Fuel Monitoring</b>
+</p>
+
+<p align="center">
+  <img src="assets/images/node3.jpg" width="60%" alt="Node 3">
+  <br>
+  <b>Node 3 – Dashboard and Monitoring</b>
+</p>
+
+---
