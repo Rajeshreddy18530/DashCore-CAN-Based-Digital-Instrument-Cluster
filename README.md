@@ -450,3 +450,152 @@ flowchart TD
 - Fuel sensor fault detection.
 
 ---
+## 🖥️ Node 3 – Dashboard and Monitoring Node
+
+Node 3 acts as the central monitoring unit of the DashCore project. It receives temperature and fuel information from Node 1 and Node 2 through CAN communication.
+
+The LPC2129 microcontroller processes the received CAN messages, monitors the communication status of both nodes, updates the graphical LCD and controls the LED alert system.
+
+### Hardware Components
+
+| S.No | Component | Purpose |
+|---|---|---|
+| 1 | LPC2129 ARM7 | Main controller for dashboard and monitoring. |
+| 2 | CAN Interface | Receives messages from Node 1 and Node 2. |
+| 3 | 128 × 64 GLCD | Displays temperature, fuel and system status. |
+| 4 | 8 LEDs | Indicate warnings and system conditions. |
+| 5 | Timer | Maintains periodic operations and timeout monitoring. |
+
+### Hardware Images
+
+<p align="center">
+  <img src="components/glcd.jpeg"
+       alt="GLCD Display"
+       width="350">
+  <br>
+  <b>Graphical LCD Display</b>
+</p>
+
+<p align="center">
+  <img src="components/kit.jpeg"
+       alt="DashCore Hardware Kit"
+       width="350">
+  <br>
+  <b>Hardware Development Kit</b>
+</p>
+
+### Working Principle
+
+1. Node 3 receives temperature and fuel messages through the CAN interface.
+2. It identifies the received messages using their CAN identifiers.
+3. It extracts and processes the received data.
+4. It monitors the heartbeat messages from Node 1 and Node 2.
+5. It detects communication timeouts and node failures.
+6. It updates the temperature and fuel readings on the GLCD.
+7. It displays communication status and warning messages.
+8. It controls the eight LEDs according to the system conditions.
+
+### Functional Block Diagram
+
+```mermaid
+flowchart TD
+
+    A["Node 1<br/>Temperature Data"]
+    B["Node 2<br/>Fuel Data"]
+
+    C["CAN Bus<br/>125 kbps"]
+
+    D["Node 3<br/>LPC2129 ARM7"]
+
+    E["CAN Reception"]
+    F["Message Decoding"]
+    G["Node Supervision<br/>Heartbeat and Timeout"]
+    H["Temperature and Fuel Processing"]
+
+    I["Dashboard Update"]
+    J["Alert Control"]
+
+    K["128 × 64 GLCD"]
+    L["8 LED Alert System"]
+
+    A --> C
+    B --> C
+    C --> D
+
+    D --> E
+    E --> F
+
+    F --> G
+    F --> H
+
+    G --> I
+    H --> I
+
+    G --> J
+    H --> J
+
+    I --> K
+    J --> L
+
+    style A fill:#d5f5e3,stroke:#229954,color:#000
+    style B fill:#d5f5e3,stroke:#229954,color:#000
+    style C fill:#d6eaf8,stroke:#2874a6,color:#000
+    style D fill:#e8daef,stroke:#884ea0,color:#000
+    style E fill:#d6eaf8,stroke:#2874a6,color:#000
+    style F fill:#e8daef,stroke:#884ea0,color:#000
+    style G fill:#fcf3cf,stroke:#d4ac0d,color:#000
+    style H fill:#fcf3cf,stroke:#d4ac0d,color:#000
+    style I fill:#d5f5e3,stroke:#229954,color:#000
+    style J fill:#fadbd8,stroke:#cb4335,color:#000
+    style K fill:#d6eaf8,stroke:#2874a6,color:#000
+    style L fill:#fadbd8,stroke:#cb4335,color:#000
+```
+
+### CAN Message Details
+
+| Message | CAN Identifier | Source | Purpose |
+|---|---:|---|---|
+| Temperature Data | `0x200` | Node 1 | Receives temperature information. |
+| Overheat Warning | `0x100` | Node 1 | Receives high-temperature warning. |
+| Fuel Data | `0x210` | Node 2 | Receives fuel percentage. |
+| Low Fuel Warning | `0x110` | Node 2 | Receives low-fuel warning. |
+| Node 1 Heartbeat | `0x700` | Node 1 | Monitors Node 1 communication. |
+| Node 2 Heartbeat | `0x701` | Node 2 | Monitors Node 2 communication. |
+
+### Software Modules
+
+| File | Responsibility |
+|---|---|
+| `main.c` | Main application execution and initialization. |
+| `node3.c` | Node 3 application and monitoring logic. |
+| `can.c` | CAN reception and communication handling. |
+| `timer.c` | Application timing operations. |
+| `glcd.c` | GLCD hardware initialization and control. |
+| `glcd_graphics.c` | Graphics, text and drawing operations. |
+| `dashboard.c` | Temperature, fuel and status display management. |
+| `alert.c` | LED warning and alert control. |
+
+### Dashboard Features
+
+- Displays real-time temperature readings.
+- Displays fuel percentage.
+- Shows temperature and fuel bar graphs.
+- Displays CAN communication status.
+- Monitors Node 1 and Node 2 heartbeat messages.
+- Detects node communication failures.
+- Displays sensor fault and warning messages.
+- Controls LED alerts based on system conditions.
+
+### Output Display
+
+The GLCD provides a graphical interface showing temperature, fuel level, node status and warning information.
+
+<p align="center">
+  <img src="test%20cases%20images/glcd_canboard.jpeg"
+       alt="DashCore GLCD Output"
+       width="85%">
+  <br>
+  <b>DashCore Dashboard Output</b>
+</p>
+
+---
