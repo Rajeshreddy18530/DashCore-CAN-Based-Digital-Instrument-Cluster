@@ -144,3 +144,47 @@ Add actual photographs of your project below.
 </p>
 
 ---
+## 💻 Software Requirements and Development Tools
+
+The DashCore project was developed using Embedded C and ARM7 development tools. The following software tools were used for firmware development, simulation, programming and version control.
+
+### Software Requirements
+
+| S.No | Software / Tool | Purpose |
+|---|---|---|
+| 1 | Keil µVision4 | Writing, compiling and debugging Embedded C programs. |
+| 2 | Embedded C | Developing firmware for all three nodes. |
+| 3 | Proteus | Circuit simulation and testing. |
+| 4 | Flash Magic | Programming the LPC2129 microcontroller. |
+| 5 | Git | Source code version control. |
+| 6 | GitHub | Hosting source code and project documentation. |
+
+### Development Specifications
+
+| Parameter | Details |
+|---|---|
+| Programming Language | Embedded C |
+| Microcontroller | LPC2129 |
+| Processor Architecture | ARM7 |
+| Development IDE | Keil µVision4 |
+| Communication Protocol | Classical CAN |
+| Display Interface | GLCD |
+| Sensor Interface | ADC |
+| Firmware Architecture | Multi-node distributed system |
+
+### Development Workflow
+
+```mermaid
+flowchart TD
+    A["Write Embedded C Code"]
+    B["Compile Using Keil µVision4"]
+    C["Debug and Verify Firmware"]
+    D["Program LPC2129 Using Flash Magic"]
+    E["Test Hardware and CAN Communication"]
+    F["Verify GLCD and LED Outputs"]
+    G["Upload Source Code to GitHub"]
+
+    A --> B --> C --> D --> E --> F --> G
+```
+
+---
