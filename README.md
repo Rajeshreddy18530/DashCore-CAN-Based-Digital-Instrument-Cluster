@@ -343,3 +343,110 @@ flowchart TD
 - Sensor fault detection.
 
 ---
+## ⛽ Node 2 – Fuel Monitoring Node
+
+Node 2 is responsible for monitoring the fuel level using a fuel-level sensor. The LPC2129 microcontroller reads the analog sensor output through its ADC, processes the fuel percentage and transmits the information to Node 3 through CAN communication.
+
+### Hardware Components
+
+| S.No | Component | Purpose |
+|---|---|---|
+| 1 | LPC2129 ARM7 | Processes fuel sensor data. |
+| 2 | Fuel Level Sensor | Measures the fuel level. |
+| 3 | ADC | Converts analog sensor output into digital data. |
+| 4 | CAN Interface | Transmits fuel information and warning status. |
+
+### Hardware Image
+
+<p align="center">
+  <img src="components/fuelguage.jpeg"
+       alt="Fuel Level Sensor"
+       width="350">
+  <br>
+  <b>Fuel Level Sensor</b>
+</p>
+
+### Working Principle
+
+1. The fuel-level sensor detects the fuel level.
+2. It produces an analog voltage corresponding to the fuel level.
+3. The LPC2129 ADC reads the analog voltage.
+4. The controller processes the ADC reading and calculates the fuel percentage using calibration values.
+5. The fuel percentage is checked against the low-fuel threshold.
+6. Fuel information and warning status are transmitted to Node 3 through CAN.
+7. Node 3 updates the fuel reading and displays a low-fuel warning when required.
+
+### Functional Block Diagram
+
+```mermaid
+flowchart TD
+
+    A["Fuel Level Sensor"]
+    B["Analog Voltage Output"]
+    C["LPC2129 ADC"]
+    D["ADC Processing and Filtering"]
+    E["Fuel Percentage Calculation"]
+    F["CAN Fuel Data Message<br/>CAN ID: 0x210"]
+    G["Low Fuel Detection<br/>Threshold Check"]
+    H["CAN Low Fuel Warning<br/>CAN ID: 0x110"]
+    I["CAN Bus<br/>125 kbps"]
+    J["Node 3<br/>Dashboard and Monitoring"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+
+    E --> F
+    E --> G
+    G --> H
+
+    F --> I
+    H --> I
+    I --> J
+
+    style A fill:#d5f5e3,stroke:#229954,color:#000
+    style B fill:#fcf3cf,stroke:#d4ac0d,color:#000
+    style C fill:#d6eaf8,stroke:#2874a6,color:#000
+    style D fill:#e8daef,stroke:#884ea0,color:#000
+    style E fill:#e8daef,stroke:#884ea0,color:#000
+    style F fill:#fadbd8,stroke:#cb4335,color:#000
+    style G fill:#fadbd8,stroke:#cb4335,color:#000
+    style H fill:#fadbd8,stroke:#cb4335,color:#000
+    style I fill:#d6eaf8,stroke:#2874a6,color:#000
+    style J fill:#d5f5e3,stroke:#229954,color:#000
+```
+
+### CAN Message Details
+
+| Message | CAN Identifier | Purpose |
+|---|---:|---|
+| Low Fuel Warning | `0x110` | Transmits low-fuel warning information. |
+| Fuel Data | `0x210` | Transmits calculated fuel percentage. |
+| Heartbeat | `0x701` | Indicates Node 2 communication status. |
+
+### Software Modules
+
+| File | Responsibility |
+|---|---|
+| `main.c` | Main application entry point. |
+| `node2.c` | Fuel monitoring application logic. |
+| `adc.c` | ADC initialization and data acquisition. |
+| `fuel.c` | Fuel sensor processing and percentage calculation. |
+| `can.c` | CAN communication functions. |
+| `timer.c` | Timer-related operations. |
+| `PinFunSet.c` | Pin function configuration. |
+| `delay.c` | Delay operations. |
+
+### Key Features
+
+- Analog fuel-level measurement.
+- ADC-based data acquisition.
+- Fuel percentage calculation using calibration values.
+- Fuel reading filtering.
+- Low-fuel warning detection.
+- CAN-based fuel data transmission.
+- Periodic heartbeat transmission.
+- Fuel sensor fault detection.
+
+---
