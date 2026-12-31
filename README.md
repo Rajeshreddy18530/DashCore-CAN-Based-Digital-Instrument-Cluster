@@ -599,3 +599,229 @@ The GLCD provides a graphical interface showing temperature, fuel level, node st
 </p>
 
 ---
+## 🔗 CAN Communication Protocol
+
+DashCore uses the Controller Area Network (CAN) protocol for communication between its three nodes.
+
+Node 1 transmits temperature information, Node 2 transmits fuel information, and Node 3 receives and processes the messages to update the dashboard and generate alerts.
+
+### CAN Communication Specifications
+
+| Parameter | Specification |
+|---|---|
+| Communication Protocol | CAN |
+| CAN Type | Classical CAN |
+| CAN Identifier | 11-bit Standard Identifier |
+| CAN Baud Rate | 125 kbps |
+| Number of Nodes | 3 |
+| Communication Mode | Multi-node communication |
+| Data Format | CAN Data Frames |
+
+### CAN Message Identifier Table
+
+| CAN ID | Source Node | Message Type | Purpose |
+|---|---|---|---|
+| `0x100` | Node 1 | Overheat Warning | Indicates high-temperature condition. |
+| `0x110` | Node 2 | Low Fuel Warning | Indicates low-fuel condition. |
+| `0x200` | Node 1 | Temperature Data | Sends temperature information. |
+| `0x210` | Node 2 | Fuel Data | Sends fuel percentage. |
+| `0x700` | Node 1 | Heartbeat | Indicates Node 1 operating status. |
+| `0x701` | Node 2 | Heartbeat | Indicates Node 2 operating status. |
+
+### CAN Communication Flow Diagram
+
+```mermaid
+flowchart TD
+
+    A["Node 1<br/>Temperature Monitoring"]
+    B["Node 2<br/>Fuel Monitoring"]
+
+    C["CAN Bus<br/>125 kbps"]
+
+    D["Node 3<br/>CAN Reception"]
+
+    E["Identify CAN Message ID"]
+    F["Decode Received Data"]
+
+    G["Temperature Information"]
+    H["Fuel Information"]
+    I["Heartbeat and Warning Status"]
+
+    J["Update GLCD Dashboard"]
+    K["Update LED Alerts"]
+
+    A -->|"0x200, 0x100, 0x700"| C
+    B -->|"0x210, 0x110, 0x701"| C
+
+    C --> D
+    D --> E
+    E --> F
+
+    F --> G
+    F --> H
+    F --> I
+
+    G --> J
+    H --> J
+    I --> J
+    I --> K
+
+    style A fill:#d5f5e3,stroke:#229954,color:#000
+    style B fill:#d5f5e3,stroke:#229954,color:#000
+    style C fill:#d6eaf8,stroke:#2874a6,color:#000
+    style D fill:#e8daef,stroke:#884ea0,color:#000
+    style E fill:#fcf3cf,stroke:#d4ac0d,color:#000
+    style F fill:#fcf3cf,stroke:#d4ac0d,color:#000
+    style G fill:#d5f5e3,stroke:#229954,color:#000
+    style H fill:#d5f5e3,stroke:#229954,color:#000
+    style I fill:#fadbd8,stroke:#cb4335,color:#000
+    style J fill:#d6eaf8,stroke:#2874a6,color:#000
+    style K fill:#fadbd8,stroke:#cb4335,color:#000
+```
+
+### Heartbeat Monitoring
+
+Heartbeat messages are periodically transmitted by Node 1 and Node 2 to indicate that they are operating.
+
+Node 3 monitors these messages to detect communication problems.
+
+| Condition | Node 3 Action |
+|---|---|
+| Heartbeat received normally | Marks the node as online. |
+| Heartbeat not received during startup | Displays waiting status. |
+| Heartbeat timeout | Marks the node as offline. |
+| Heartbeat counter does not change | Detects a possible node communication fault. |
+
+### Communication Fault Detection
+
+Node 3 monitors CAN communication and identifies:
+
+- Missing heartbeat messages.
+- Node communication timeout.
+- CAN communication errors.
+- Sensor fault information.
+- Non-operational node status.
+
+When a fault is detected, Node 3 updates the dashboard and controls the appropriate warning indications.
+
+---
+## 📊 Dashboard and Alert System
+
+Node 3 provides a graphical dashboard using a 128 × 64 GLCD and an eight-LED alert system.
+
+The dashboard displays temperature, fuel percentage, communication status and warning messages. The LED system provides visual indications of different operating and fault conditions.
+
+### GLCD Dashboard Features
+
+| Feature | Description |
+|---|---|
+| Temperature Reading | Displays the received temperature value. |
+| Fuel Reading | Displays the fuel percentage. |
+| Temperature Bar Graph | Shows the temperature level visually. |
+| Fuel Bar Graph | Shows the available fuel level. |
+| CAN Status | Displays CAN communication status. |
+| Node Status | Shows Node 1 and Node 2 status. |
+| Warning Message | Displays active warning or fault information. |
+
+### Dashboard Output
+
+<p align="center">
+  <img src="test%20cases%20images/glcd_canboard.jpeg"
+       alt="DashCore GLCD Dashboard"
+       width="85%">
+  <br>
+  <b>DashCore Graphical Dashboard</b>
+</p>
+
+### Warning Conditions
+
+| Condition | Dashboard Indication |
+|---|---|
+| Normal Operation | NORMAL |
+| High Temperature | HIGH TEMP |
+| Low Fuel | LOW FUEL |
+| Communication Fault | COMM FAULT |
+| Node Offline | NODE OFFLINE |
+| Sensor Failure | SENSOR FAULT |
+| Startup | INITIALIZING |
+
+### LED Alert System
+
+The project uses eight LEDs to provide visual indications of system conditions.
+
+The LED alert module receives the supervised system status and controls the corresponding LED indications.
+
+### Dashboard and Alert Flow
+
+```mermaid
+flowchart TD
+
+    A["Received CAN Data"]
+    B["Node 3 Data Processing"]
+    C["System Status Monitoring"]
+
+    D["Temperature Status"]
+    E["Fuel Status"]
+    F["Communication Status"]
+    G["Sensor Status"]
+
+    H["Dashboard Update"]
+    I["LED Alert Control"]
+
+    J["128 x 64 GLCD"]
+    K["8 LED Indicators"]
+
+    A --> B
+    B --> C
+
+    C --> D
+    C --> E
+    C --> F
+    C --> G
+
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+
+    H --> J
+    I --> K
+```
+
+### Warning Output Screenshots
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="test%20cases%20images/normal.jpeg" width="100%" alt="Normal operation">
+      <br><b>Normal Operation</b>
+    </td>
+    <td align="center">
+      <img src="test%20cases%20images/lowfuel.jpeg" width="100%" alt="Low fuel warning">
+      <br><b>Low Fuel Warning</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="test%20cases%20images/high%20temperature%20and%20low%20fuel.jpeg" width="100%" alt="High temperature and low fuel">
+      <br><b>High Temperature and Low Fuel</b>
+    </td>
+    <td align="center">
+      <img src="test%20cases%20images/sensor%20fault.jpeg" width="100%" alt="Sensor fault">
+      <br><b>Sensor Fault</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="test%20cases%20images/node%20offline.jpeg" width="70%" alt="Node offline">
+      <br><b>Node Offline</b>
+    </td>
+  </tr>
+</table>
+
+---
