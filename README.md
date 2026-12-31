@@ -237,5 +237,97 @@ flowchart TD
 
     A --> B --> C --> D --> E --> F --> G
 ```
+## 🌡️ Node 1 – Temperature Monitoring Node
+
+Node 1 is responsible for monitoring temperature using an LM35 temperature sensor. It uses the ADC peripheral of the LPC2129 microcontroller to read the analog sensor output, processes the temperature value and transmits the information to Node 3 through CAN communication.
+
+### Hardware Components
+
+| S.No | Component | Purpose |
+|---|---|---|
+| 1 | LPC2129 ARM7 | Processes temperature sensor data. |
+| 2 | LM35 Temperature Sensor | Measures temperature. |
+| 3 | ADC | Converts the analog sensor output into digital data. |
+| 4 | CAN Interface | Transmits temperature and warning information. |
+
+### Hardware Image
+
+<p align="center">
+  <img src="components/lm35.jpeg"
+       alt="LM35 Temperature Sensor"
+       width="350">
+  <br>
+  <b>LM35 Temperature Sensor</b>
+</p>
+
+### Working Principle
+
+1. The LM35 sensor senses the surrounding temperature.
+2. It produces an analog voltage proportional to the temperature.
+3. The LPC2129 ADC reads the analog voltage.
+4. The temperature value is calculated from the ADC reading.
+5. The controller checks whether the temperature exceeds the warning threshold.
+6. Temperature information and warning status are transmitted to Node 3 through CAN.
+7. Node 3 displays the temperature and generates an alert when required.
+
+### Node 1 Functional Block Diagram
+
+```text
+       LM35 Temperature Sensor
+                 |
+                 v
+          Analog Voltage
+                 |
+                 v
+          LPC2129 ADC
+                 |
+                 v
+       Temperature Processing
+                 |
+          +------+------+
+          |             |
+          v             v
+    CAN Temperature   Overheat
+       Message         Detection
+          |             |
+          v             v
+       CAN Bus       CAN Warning
+          |           Message
+          +------+------+
+                 |
+                 v
+               Node 3
+```
+
+### CAN Message Details
+
+| Message | CAN Identifier | Purpose |
+|---|---:|---|
+| Overheat Warning | `0x100` | Transmits overheat warning information. |
+| Temperature Data | `0x200` | Transmits temperature information. |
+| Heartbeat | `0x700` | Indicates Node 1 communication status. |
+
+### Software Modules
+
+| File | Responsibility |
+|---|---|
+| `main.c` | Main application entry point. |
+| `node1.c` | Temperature monitoring application logic. |
+| `adc.c` | ADC initialization and data acquisition. |
+| `lm35.c` | LM35 temperature conversion. |
+| `can.c` | CAN communication functions. |
+| `timer.c` | Timer-related operations. |
+| `PinFunSet.c` | Pin function configuration. |
+| `delay.c` | Delay operations. |
+
+### Key Features
+
+- LM35-based temperature measurement.
+- ADC-based analog data acquisition.
+- Temperature processing and monitoring.
+- Overheat warning detection.
+- CAN-based temperature transmission.
+- Periodic heartbeat transmission.
+- Sensor fault detection.
 
 ---
