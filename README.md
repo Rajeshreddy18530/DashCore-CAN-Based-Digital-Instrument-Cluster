@@ -270,33 +270,45 @@ Node 1 is responsible for monitoring temperature using an LM35 temperature senso
 6. Temperature information and warning status are transmitted to Node 3 through CAN.
 7. Node 3 displays the temperature and generates an alert when required.
 
-### Node 1 Functional Block Diagram
+### Functional Block Diagram
 
-```text
-       LM35 Temperature Sensor
-                 |
-                 v
-          Analog Voltage
-                 |
-                 v
-          LPC2129 ADC
-                 |
-                 v
-       Temperature Processing
-                 |
-          +------+------+
-          |             |
-          v             v
-    CAN Temperature   Overheat
-       Message         Detection
-          |             |
-          v             v
-       CAN Bus       CAN Warning
-          |           Message
-          +------+------+
-                 |
-                 v
-               Node 3
+```mermaid
+flowchart TD
+
+    A["LM35 Temperature Sensor"]
+    B["Analog Voltage Output"]
+    C["LPC2129 ADC"]
+    D["Temperature Processing"]
+
+    E["CAN Temperature Message<br/>CAN ID: 0x200"]
+    F["Overheat Detection<br/>Threshold Check"]
+    G["CAN Warning Message<br/>CAN ID: 0x100"]
+
+    H["CAN Bus<br/>125 kbps"]
+    I["Node 3<br/>Dashboard and Monitoring"]
+
+    A --> B
+    B --> C
+    C --> D
+
+    D --> E
+    D --> F
+    F --> G
+
+    E --> H
+    G --> H
+
+    H --> I
+
+    style A fill:#d5f5e3,stroke:#229954,color:#000
+    style B fill:#fcf3cf,stroke:#d4ac0d,color:#000
+    style C fill:#d6eaf8,stroke:#2874a6,color:#000
+    style D fill:#e8daef,stroke:#884ea0,color:#000
+    style E fill:#fadbd8,stroke:#cb4335,color:#000
+    style F fill:#fadbd8,stroke:#cb4335,color:#000
+    style G fill:#fadbd8,stroke:#cb4335,color:#000
+    style H fill:#d6eaf8,stroke:#2874a6,color:#000
+    style I fill:#d5f5e3,stroke:#229954,color:#000
 ```
 
 ### CAN Message Details
