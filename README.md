@@ -43,68 +43,55 @@ The project uses three independent nodes that communicate through the Controller
 - LED-based warning indication.
 
 ---
-## 🏗️ System Architecture
-
-DashCore follows a distributed three-node architecture. Each node performs a specific task and communicates with the other nodes through the CAN bus.
-
-### Architecture Overview
+## System Architecture
 
 ```mermaid
-flowchart TD
-    A["Node 1<br/>Temperature Monitoring<br/>LM35 + ADC"]
-    B["Node 2<br/>Fuel Monitoring<br/>Fuel Sensor + ADC"]
-    C["CAN Bus<br/>125 kbps"]
-    D["Node 3<br/>Dashboard and Monitoring"]
-    E["128 × 64 GLCD"]
-    F["LED Alert System"]
+graph LR
 
-    A --> C
-    B --> C
-    C --> D
-    D --> E
-    D --> F
+    N1[Node 1 Temperature Monitoring]
+    N2[Node 2 Fuel Monitoring]
 
-## 🔧 Hardware Components
+    CAN[CAN Bus 125 kbps]
 
-DashCore uses ARM7 microcontrollers, sensors, CAN communication hardware and a graphical display to implement real-time vehicle parameter monitoring.
+    N3[Node 3 Dashboard Monitoring]
 
-### Hardware Requirements
+    GLCD[128x64 GLCD]
+    LED[8 LED Alert System]
 
-| S.No | Component | Quantity | Purpose |
-|---|---|---:|---|
-| 1 | LPC2129 ARM7 Microcontroller | 3 | Controls the three independent nodes. |
-| 2 | LM35 Temperature Sensor | 1 | Measures engine temperature. |
-| 3 | Fuel Level Sensor | 1 | Measures the fuel level. |
-| 4 | CAN Transceiver | As required | Provides the physical CAN bus interface. |
-| 5 | 128 × 64 GLCD | 1 | Displays temperature, fuel and system status. |
-| 6 | LEDs | 8 | Indicate system conditions and warnings. |
-| 7 | ADC Interface | As required | Converts analog sensor signals into digital values. |
-| 8 | Power Supply | As required | Provides power to the hardware. |
-| 9 | Connecting Wires | As required | Connects the sensors and hardware modules. |
+    N1 --> CAN
+    N2 --> CAN
+    CAN --> N3
+    N3 --> GLCD
+    N3 --> LED
+```
+### Node Description
 
-### Hardware Images
+| Node | Function | Responsibilities |
+|---|---|---|
+| Node 1 | Temperature Monitoring | Reads engine temperature using the LM35 sensor, processes ADC data and transmits temperature information through CAN. |
+| Node 2 | Fuel Monitoring | Reads fuel level using the fuel sensor, processes ADC data and transmits fuel information through CAN. |
+| Node 3 | Dashboard and Monitoring | Receives CAN messages, monitors node health, updates the GLCD and controls LED alerts. |
 
-Add your actual hardware photographs here:
+### CAN Communication Specifications
 
-| Hardware Setup | Description |
+| Parameter | Specification |
 |---|---|
-| `assets/images/complete_hardware.jpg` | Complete DashCore hardware setup |
-| `assets/images/node1.jpg` | Temperature monitoring node |
-| `assets/images/node2.jpg` | Fuel monitoring node |
-| `assets/images/node3.jpg` | Dashboard and monitoring node |
-| `assets/images/glcd_display.jpg` | Graphical LCD output |
+| Communication Protocol | CAN |
+| CAN Type | Classical CAN |
+| CAN Identifier | 11-bit Standard Identifier |
+| CAN Baud Rate | 125 kbps |
+| Microcontroller | LPC2129 ARM7 |
+| Number of Nodes | 3 |
+| Display | 128 × 64 GLCD |
+| Alert System | 8 LEDs |
 
-<!-- Add the images to the assets/images folder in your GitHub repository. -->
+### Key Features
 
-### Hardware Platform
-
-| Specification | Details |
-|---|---|
-| Controller Architecture | ARM7 |
-| Microcontroller | LPC2129 |
-| Sensor Interface | ADC |
-| Communication Interface | CAN |
-| Display Interface | GLCD |
-| Alert Interface | LEDs |
+- Real-time temperature and fuel monitoring.
+- CAN-based communication between three nodes.
+- Graphical dashboard with icons and bar graphs.
+- High-temperature and low-fuel warning indications.
+- Node health monitoring using heartbeat messages.
+- Communication and sensor fault detection.
 
 ---
